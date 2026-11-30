@@ -68,6 +68,14 @@ export function KeyFactsSection() {
             Contact Dr. Jan
           </Link>
         </p>
+        <p className="text-center mt-2">
+          <Link
+            href="/sell-in-cadence#valuation-heading"
+            className="text-sm font-normal tracking-[0.08em] text-neutral-900 hover:underline"
+          >
+            What&apos;s my Cadence home worth?
+          </Link>
+        </p>
       </div>
     </section>
   )
