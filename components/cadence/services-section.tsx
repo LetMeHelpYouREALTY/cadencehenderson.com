@@ -76,7 +76,7 @@ export function ServicesSection() {
             id="services-heading"
             className="text-4xl font-semibold tracking-[0.06em] text-neutral-900 mb-6"
           >
-            What Buyers Get at Cadence Henderson — Free Expert Representation
+            What Buyers Get at Cadence Henderson — Expert Buyer Representation
           </h2>
           <p className="text-xl text-gray-900 max-w-2xl mx-auto">
             Dr. Jan Duffy represents new home buyers only at Cadence Henderson
