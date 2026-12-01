@@ -114,7 +114,7 @@ export function ScheduleConsultationSection() {
           ) : showIframeFallback && !calendarReady ? (
             <iframe
               title="Schedule a 15-minute call with Dr. Jan Duffy"
-              src={`${CONTACT_INFO.calendlyUrl}?embed_domain=www.cadencehenderson.com`}
+              src={`${CONTACT_INFO.calendlyUrl}&embed_domain=www.cadencehenderson.com`}
               width="100%"
               height={630}
               style={{ minWidth: 280, border: 0 }}

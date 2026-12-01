@@ -20,6 +20,30 @@ export function getCloudflareImageUrl(
   return `${CLOUDFLARE_IMAGES.baseUrl}/${imageId}/${variant}`
 }
 
+const CALENDLY_UTM_SOURCE = 'cadencehenderson.com'
+const CALENDLY_UTM_MEDIUM = 'website'
+
+/** Calendly events allowed on this site (seller / buyer consults + legacy 15min). */
+export type CalendlyEventSlug =
+  | 'listing-consultation'
+  | 'buyer-consultation-30-min'
+  | '15min'
+
+/**
+ * Build a Calendly URL with standard UTM tags for cadencehenderson.com placements.
+ */
+export function calendlyEventUrl(
+  event: CalendlyEventSlug,
+  utmContent: string,
+): string {
+  const params = new URLSearchParams({
+    utm_source: CALENDLY_UTM_SOURCE,
+    utm_medium: CALENDLY_UTM_MEDIUM,
+    utm_content: utmContent,
+  })
+  return `https://calendly.com/drjanduffy/${event}?${params.toString()}`
+}
+
 export const CONTACT_INFO = {
   email: 'DrJanSells@CadenceHenderson.com',
   phone: '702-930-8672',
@@ -46,31 +70,7 @@ export const CONTACT_INFO = {
     'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay0xODM5OA==',
   realScoutCenturyCommunitiesUrl:
     'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay0xODM5OA==',
-  calendlyUrl: 'https://calendly.com/drjanduffy/15min',
-}
-
-const CALENDLY_UTM_SOURCE = 'cadencehenderson.com'
-const CALENDLY_UTM_MEDIUM = 'website'
-
-/** Calendly events allowed on this site (seller / buyer consults + legacy 15min). */
-export type CalendlyEventSlug =
-  | 'listing-consultation'
-  | 'buyer-consultation-30-min'
-  | '15min'
-
-/**
- * Build a Calendly URL with standard UTM tags for cadencehenderson.com placements.
- */
-export function calendlyEventUrl(
-  event: CalendlyEventSlug,
-  utmContent: string,
-): string {
-  const params = new URLSearchParams({
-    utm_source: CALENDLY_UTM_SOURCE,
-    utm_medium: CALENDLY_UTM_MEDIUM,
-    utm_content: utmContent,
-  })
-  return `https://calendly.com/drjanduffy/${event}?${params.toString()}`
+  calendlyUrl: calendlyEventUrl('15min', 'sitewide'),
 }
 
 export const SOCIAL_MEDIA = {
