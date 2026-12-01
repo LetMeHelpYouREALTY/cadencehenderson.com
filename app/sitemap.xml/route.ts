@@ -22,7 +22,9 @@ export async function GET() {
       (e) =>
         `  <url>\n` +
         `    <loc>${escapeXml(e.url)}</loc>\n` +
-        `    <lastmod>${escapeXml(toIso8601(e.lastModified))}</lastmod>\n` +
+        (e.lastModified
+          ? `    <lastmod>${escapeXml(toIso8601(e.lastModified))}</lastmod>\n`
+          : '') +
         `    <changefreq>${e.changeFrequency}</changefreq>\n` +
         `    <priority>${e.priority}</priority>\n` +
         `  </url>`,
