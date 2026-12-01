@@ -35,7 +35,7 @@ export const CONTACT_FAQS: FaqItem[] = [
 export const HOME_FAQS: FaqItem[] = [
   {
     question: 'Do I need a realtor to buy a new home in Cadence Henderson?',
-    answer: `Yes — and it costs you nothing. Dr. Jan Duffy represents new home buyers at Cadence Henderson and her fee is paid entirely by the builder. She negotiates upgrades, lot premiums, and closing costs on your behalf across Cadence builders. Call ${PHONE} before your first model home visit. Office: ${NAP}.`,
+    answer: `It isn't required, but it protects you. Dr. Jan Duffy represents new home buyers at Cadence Henderson, and builders typically pay her fee. Your written buyer agreement sets it up front, and fees are fully negotiable. She negotiates upgrades, lot premiums, and closing costs on your behalf across Cadence builders. Call ${PHONE} before your first model home visit. Office: ${NAP}.`,
   },
   {
     question: 'Which builders are in Cadence Henderson NV?',
@@ -48,7 +48,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question:
       "Can a buyer's agent negotiate with new home builders in Henderson NV?",
-    answer: `Yes. Dr. Jan Duffy negotiates upgrades, lot premiums, closing costs, and rate buydowns with Cadence builders on behalf of buyers — at zero cost to the buyer. The builder pays her commission. Call ${PHONE} before touring models.`,
+    answer: `Yes. Dr. Jan Duffy negotiates upgrades, lot premiums, closing costs, and rate buydowns with Cadence builders on behalf of buyers. Builders typically pay her fee, and your written buyer agreement sets it up front. Call ${PHONE} before touring models.`,
   },
   {
     question: 'Is there a state income tax in Henderson Nevada?',
@@ -81,7 +81,7 @@ export function defaultPageFaqs(topic: string): FaqItem[] {
   return [
     {
       question: `Who can help with ${topic} in Cadence Henderson NV 89011?`,
-      answer: `${BRAND} — Dr. Jan Duffy, REALTOR®, licensed since 2008 · 35 years in Las Vegas. She represents Cadence buyers at no extra cost on new construction; the builder typically pays her fee. Call ${PHONE}. Office: ${NAP}. Hours: ${HOURS}.`,
+      answer: `${BRAND} — Dr. Jan Duffy, REALTOR®, licensed since 2008 · 35 years in Las Vegas. She represents Cadence buyers on new construction, and the builder typically pays her fee. Call ${PHONE}. Office: ${NAP}. Hours: ${HOURS}.`,
     },
     {
       question: 'Where is the Cadence Henderson real estate office?',
@@ -90,7 +90,7 @@ export function defaultPageFaqs(topic: string): FaqItem[] {
     {
       question:
         'Does a buyer’s agent cost extra on new homes in Cadence Henderson?',
-      answer: `No. On Cadence new construction the builder typically pays Dr. Jan Duffy’s fee, so buyer representation does not add a line item to your contract. Call ${PHONE} before the first model-home visit so the sales office registers her as your agent.`,
+      answer: `Usually not. On Cadence new construction the builder typically pays Dr. Jan Duffy’s fee. Your written buyer agreement sets the fee before you tour, and fees are fully negotiable. Call ${PHONE} before the first model-home visit so the sales office registers her as your agent.`,
     },
   ]
 }

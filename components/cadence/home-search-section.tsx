@@ -21,7 +21,7 @@ export function HomeSearchSection({
     : 'Search Henderson Homes for Sale'
   const description = isRentals
     ? 'Ready to own instead of rent? Search new homes and resale listings in Henderson.'
-    : 'Browse new homes and resale listings in Cadence Henderson NV 89011. Dr. Jan Duffy represents buyers at no cost — builder pays the fee.'
+    : 'Browse new homes and resale listings in Cadence Henderson NV 89011. Dr. Jan Duffy represents buyers, and builders typically pay her fee.'
 
   return (
     <section

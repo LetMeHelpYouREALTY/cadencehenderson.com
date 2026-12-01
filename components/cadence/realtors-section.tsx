@@ -50,10 +50,10 @@ export function RealtorsSection() {
               className="aeo-lead text-xl text-gray-900 mb-8 leading-relaxed"
               data-speakable
             >
-              Dr. Jan Duffy provides free new home buyer representation at
+              Dr. Jan Duffy provides new home buyer representation at
               Cadence Henderson NV 89011. She negotiates upgrades, lot premiums,
-              and closing costs with Cadence builders — at zero cost to you. The
-              builder pays her full commission. Call {CONTACT_INFO.phone} before
+              and closing costs with Cadence builders. Builders typically pay her
+              fee, agreed in writing up front. Call {CONTACT_INFO.phone} before
               your first model home visit. Office: {CONTACT_INFO.welcomeCenter}.
             </p>
             <Button size="lg" className="text-lg px-8" asChild>

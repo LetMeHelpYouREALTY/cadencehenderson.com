@@ -57,8 +57,8 @@ export function Hero() {
             New Home Buyer&apos;s Agent in Cadence Henderson NV 89011
           </h1>
           <p className="text-base md:text-lg font-light text-white/90 mb-10 max-w-xl">
-            New homes Cadence Henderson NV 89011 — your buyer&apos;s agent. Free
-            representation; builder pays the fee.
+            New homes Cadence Henderson NV 89011 — your buyer&apos;s agent.
+            Builders typically pay her fee.
           </p>
           {/* Static search CTA avoids mounting RealScout UMD in the LCP viewport */}
           <a

@@ -12,7 +12,7 @@ export function LocalBusinessSchema() {
     '@id': 'https://www.cadencehenderson.com/#realestateagent',
     name: CONTACT_INFO.siteName,
     description:
-      'Free new home buyer representation at Cadence Henderson NV 89011. Dr. Jan Duffy represents buyers across Cadence builders. Builder pays the fee — free to buyers. Berkshire Hathaway HomeServices Nevada Properties.',
+      'New home buyer representation at Cadence Henderson NV 89011. Dr. Jan Duffy represents buyers across Cadence builders, and builders typically pay her fee. Berkshire Hathaway HomeServices Nevada Properties.',
     image: 'https://www.cadencehenderson.com/og-image.jpg',
     url: 'https://www.cadencehenderson.com',
     telephone: `+1-${CONTACT_INFO.phone}`,
@@ -50,8 +50,8 @@ export function LocalBusinessSchema() {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Free New Home Buyer Representation',
-      description: 'Builder pays all fees — free to buyers',
+      name: 'New Home Buyer Representation',
+      description: 'Builders typically pay the agent fee, agreed in writing up front',
     },
     areaServed: [
       {
@@ -89,7 +89,7 @@ export function LocalBusinessSchema() {
       'new home buyer representation',
       'new construction negotiation Henderson NV',
       'Cadence Henderson builders',
-      "free buyer's agent new construction",
+      "buyer's agent new construction Henderson",
     ],
   }
 

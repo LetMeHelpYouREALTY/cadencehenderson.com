@@ -24,8 +24,8 @@ export function HomeFinder() {
               Search Henderson Homes for Sale
             </h2>
             <p className="text-xl font-normal text-neutral-800 leading-relaxed max-w-2xl mx-auto">
-              New homes Cadence Henderson NV 89011. Dr. Jan Duffy is your free
-              buyer’s agent — builder pays her fee. Search above or open full
+              New homes Cadence Henderson NV 89011. Dr. Jan Duffy is your
+              buyer’s agent — builders typically pay her fee. Search above or open full
               search below.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">

@@ -74,8 +74,8 @@ export function ScheduleConsultationSection() {
           </h2>
           <p className="text-lg md:text-xl text-white mb-6 max-w-2xl mx-auto">
             Schedule your free 15-minute buyer consultation with Dr. Jan Duffy.
-            New homes Cadence Henderson NV 89011 — builder pays her fee; free to
-            you.
+            New homes Cadence Henderson NV 89011 — builders typically pay her
+            fee.
           </p>
           <div className="flex flex-wrap gap-3 justify-center mb-8">
             <Button

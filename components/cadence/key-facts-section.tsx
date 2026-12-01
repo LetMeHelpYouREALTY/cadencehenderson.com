@@ -35,13 +35,13 @@ export function KeyFactsSection() {
           data-speakable
         >
           Cadence Henderson is a master-planned community in Henderson NV 89011.
-          Dr. Jan Duffy represents buyers at no extra cost on new construction —
+          Dr. Jan Duffy represents buyers on new construction, and
           the builder typically pays her fee. Call {CONTACT_INFO.phone}.
         </p>
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-gray-900 list-disc list-inside max-w-4xl mx-auto">
           <li>9 active builders in Cadence Henderson</li>
           <li>Homes from $300Ks to $700K+</li>
-          <li>Buyer representation 100% free — builder pays</li>
+          <li>Builders typically pay the buyer&apos;s agent</li>
           <li>Located at Henderson NV 89011</li>
         </ul>
         <nav

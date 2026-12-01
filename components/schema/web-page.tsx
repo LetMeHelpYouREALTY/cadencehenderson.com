@@ -10,9 +10,9 @@ export function WebPageSchema() {
     '@type': 'WebPage',
     '@id': 'https://www.cadencehenderson.com/#webpage',
     url: 'https://www.cadencehenderson.com',
-    name: "New Home Buyer's Agent Cadence Henderson NV 89011 | Dr. Jan Duffy — Free Buyer Representation",
+    name: "New Home Buyer's Agent Cadence Henderson NV 89011 | Dr. Jan Duffy — Buyer Representation",
     description:
-      "New homes Cadence Henderson NV 89011. Free buyer representation — builder pays. Cadence Henderson buyer's agent. Dr. Jan Duffy, Berkshire Hathaway HomeServices.",
+      "New homes Cadence Henderson NV 89011. Buyer representation across Cadence builders. Cadence Henderson buyer's agent. Dr. Jan Duffy, Berkshire Hathaway HomeServices.",
     isPartOf: {
       '@type': 'WebSite',
       '@id': 'https://www.cadencehenderson.com/#website',

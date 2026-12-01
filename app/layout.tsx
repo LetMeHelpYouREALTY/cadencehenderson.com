@@ -32,7 +32,7 @@ const sora = localFont({
 
 const DEFAULT_TITLE = 'Cadence Henderson New Homes | Dr. Jan Duffy'
 const DEFAULT_DESCRIPTION =
-  `Free buyer representation for new homes in Cadence Henderson NV 89011. 9 builders, $300K–$700K+. Builder pays the fee. Call Dr. Jan Duffy ${CONTACT_INFO.phone}.`
+  `Buyer representation for new homes in Cadence Henderson NV 89011. 9 builders, $300K–$700K+. Builders typically pay the buyer's agent. Call Dr. Jan Duffy ${CONTACT_INFO.phone}.`
 
 export const metadata: Metadata = {
   title: DEFAULT_TITLE,

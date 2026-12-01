@@ -103,8 +103,8 @@ export default function FindYourHomePage() {
               data-speakable
             >
               Cadence Henderson includes single-family and townhome collections
-              from national and local builders. Dr. Jan Duffy represents buyers
-              at no extra cost — the builder pays the fee.
+              from national and local builders. Dr. Jan Duffy represents buyers,
+              and the builder typically pays the fee.
             </p>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {builders.map((builder) => (

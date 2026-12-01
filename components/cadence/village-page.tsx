@@ -196,7 +196,7 @@ export function VillagePageView({ village }: VillagePageViewProps) {
       />
       <AgentContactCta
         heading={`Tour ${village.name} with a local agent`}
-        body="Dr. Jan Duffy represents Cadence buyers at no extra cost on new construction — the builder typically pays the fee."
+        body="Dr. Jan Duffy represents Cadence buyers on new construction — the builder typically pays the fee, agreed in writing up front."
       />
       <Footer />
     </div>

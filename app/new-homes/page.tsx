@@ -151,7 +151,7 @@ export default function NewHomesPage() {
               data-speakable
             >
               Nine builders sell new construction in Cadence Henderson NV 89011.
-              Dr. Jan Duffy represents buyers at no extra cost — the builder
+              Dr. Jan Duffy represents buyers, and the builder typically
               pays the buyer-agent fee.
             </p>
             <div className="flex justify-center mb-6">

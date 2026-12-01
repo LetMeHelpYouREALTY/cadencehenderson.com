@@ -16,9 +16,9 @@ type ServiceItem = {
 
 const SERVICES: ServiceItem[] = [
   {
-    title: 'Free Buyer Representation',
+    title: 'New Home Buyer Representation',
     description:
-      'New homes Cadence Henderson NV 89011. Dr. Jan Duffy represents buyers across all 9 builders — builder pays the fee.',
+      'New homes Cadence Henderson NV 89011. Dr. Jan Duffy represents buyers across all 9 builders — builders typically pay her fee.',
     href: '/new-homes',
     icon: Home,
     ariaLabel: 'View new homes and resale in Cadence Henderson',
@@ -80,7 +80,7 @@ export function ServicesSection() {
           </h2>
           <p className="text-xl text-gray-900 max-w-2xl mx-auto">
             Dr. Jan Duffy represents new home buyers only at Cadence Henderson
-            NV 89011. The builder pays her fee — free to buyers. Licensed since
+            NV 89011. Builders typically pay her fee. Licensed since
             2008 · 35 years in Las Vegas.{' '}
           </p>
         </div>
