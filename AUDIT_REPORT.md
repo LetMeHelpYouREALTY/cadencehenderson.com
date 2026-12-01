@@ -1,5 +1,7 @@
 # Website Audit Report - Critical Thinking Applied
 
+> **Doc note (2026-11-30):** Phone examples in this historical audit were updated from obsolete **702-500-1955** to the live site line **702-930-8672** (Pewter uses 702-500-1955). Served HTML was already correct.
+
 ## 🎯 **Executive Summary**
 
 Comprehensive audit completed to ensure all sections are appropriate for **Dr. Jan Duffy's personal real estate agent website**, not a master community website.
@@ -67,7 +69,7 @@ Renamed to **"Living in Cadence"** with clear separation:
 
 **✅ Fixed On These Pages:**
 1. **Homepage Hero**
-   - ❌ "Start Your Search" → ✅ "Call: 702-500-1955"
+   - ❌ "Start Your Search" → ✅ "Call: 702-930-8672"
    - ❌ "View Map" → ✅ "View Homes" (links to /new-homes)
 
 2. **New Homes Page**
@@ -75,7 +77,7 @@ Renamed to **"Living in Cadence"** with clear separation:
    - ❌ Generic buttons → ✅ Call/Email with mailto
 
 3. **Rentals Page**
-   - ❌ "Contact Leasing" → ✅ "Call: 702-500-1955"
+   - ❌ "Contact Leasing" → ✅ "Call: 702-930-8672"
    - ❌ "Schedule a Tour" → ✅ Email Dr. Jan
 
 4. **All 8 Builder Pages**
@@ -87,10 +89,10 @@ Renamed to **"Living in Cadence"** with clear separation:
    - ❌ "Contact leasing team" → ✅ Dr. Jan connects you
 
 6. **Maps Page**
-   - ❌ "Contact Sales Team" → ✅ "Call: 702-500-1955"
+   - ❌ "Contact Sales Team" → ✅ "Call: 702-930-8672"
 
 7. **Amenities Page**
-   - ❌ "Resident Login" → ✅ "Call: 702-500-1955"
+   - ❌ "Resident Login" → ✅ "Call: 702-930-8672"
 
 8. **Community Page**
    - ❌ Generic tour button → ✅ Actionable phone call
@@ -144,7 +146,7 @@ Renamed to **"Living in Cadence"** with clear separation:
 - `?subject={Builder Name} Tour Request`
 - `?subject={Community Name} Rental Inquiry`
 
-**Phone CTAs:** All direct to 702-500-1955
+**Phone CTAs:** All direct to 702-930-8672
 
 ---
 
@@ -165,7 +167,7 @@ Renamed to **"Living in Cadence"** with clear separation:
 
 **Website:** Professional, honest, and optimized for lead generation  
 **Branding:** Dr. Jan Duffy, REALTOR® - Berkshire Hathaway HomeServices  
-**Contact:** 702-500-1955 | DrJanSells@CadenceHenderson.com  
+**Contact:** 702-930-8672 | DrJanSells@CadenceHenderson.com  
 **Address:** 1170 E Sunset Rd, 2nd Floor, Henderson, NV 89011  
 
 **Compliance:** ✅ All pages accurately represent Dr. Jan's services  

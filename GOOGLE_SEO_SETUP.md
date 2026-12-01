@@ -51,7 +51,7 @@ Sitemap: https://www.cadencehenderson.com/sitemap.xml
 {
   "@type": "RealEstateAgent",
   "name": "Cadence Henderson Homes By Dr. Jan Duffy",
-  "telephone": "+1-702-500-1955",
+  "telephone": "+1-702-930-8672",
   "email": "DrJanSells@CadenceHenderson.com",
   "address": {
     "streetAddress": "1170 E Sunset Rd, 2nd Floor",
@@ -117,7 +117,7 @@ Cadence Henderson Homes By Dr. Jan Duffy - Master Planned Community
 Discover Cadence, a premier master-planned community in Henderson, Nevada. 
 Featuring new homes, exceptional amenities, and stunning views. 
 Dr. Jan Duffy, REALTOR® with Berkshire Hathaway HomeServices. 
-Call 702-500-1955
+Call 702-930-8672
 ```
 
 **Keywords Naturally Included:**
@@ -151,7 +151,7 @@ Call 702-500-1955
 3. Use exact name: **"Cadence Henderson Homes By Dr. Jan Duffy"**
 4. Category: Real Estate Agent
 5. Address: 1170 E Sunset Rd, 2nd Floor, Henderson, NV 89011
-6. Phone: 702-500-1955
+6. Phone: 702-930-8672
 7. Website: https://www.cadencehenderson.com
 8. Verify with postcard or phone
 9. Add photos and business hours

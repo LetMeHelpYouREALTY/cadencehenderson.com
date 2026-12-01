@@ -166,7 +166,7 @@ export default function DashboardError({
 
 **Before (hardcoded):**
 ```tsx
-<a href="tel:702-500-1955">702-500-1955</a>
+<a href="tel:7029308672">702-930-8672</a>
 <span>License S.0197614</span>
 ```
 

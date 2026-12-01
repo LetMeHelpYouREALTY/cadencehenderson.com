@@ -25,6 +25,9 @@ scripts/.condo-image-cache
 # misc
 .DS_Store
 *.pem
+/build-err.txt
+/build-log.txt
+/screenshot.png
 
 # debug
 npm-debug.log*

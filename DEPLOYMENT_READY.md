@@ -10,7 +10,7 @@
 **Agent:** Dr. Jan Duffy, REALTOR®  
 **License:** S.0197614  
 **Brokerage:** Berkshire Hathaway HomeServices Nevada Properties  
-**Phone:** 702-500-1955  
+**Phone:** 702-930-8672 (site line; matches CONTACT_INFO / JSON-LD)  
 **Email:** DrJanSells@CadenceHenderson.com  
 **Address:** 1170 E Sunset Rd, 2nd Floor, Henderson, NV 89011  
 
