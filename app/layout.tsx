@@ -3,7 +3,7 @@ import { CalendlyProvider } from '../components/calendly/calendly-loader'
 import { SkipToContent } from '../components/cadence/skip-to-content'
 import { DeferredAnalytics } from '../components/cadence/deferred-analytics'
 import { RealScoutAutoLoader } from '../components/cadence/realscout-auto-loader'
-import { Sora } from 'next/font/google'
+import localFont from 'next/font/local'
 import { CONTACT_INFO } from '@/components/cadence/contact-info'
 import { ThemeProvider } from 'next-themes'
 import { ScrollToTop } from '../components/cadence/scroll-to-top'
@@ -22,10 +22,11 @@ const HERO_PRELOAD =
 /** Crawlers do not run the JS git fallback — keep a stable git URL for OG/schema. */
 const OG_IMAGE = '/og-image.jpg'
 
-const sora = Sora({
+const sora = localFont({
+  src: './fonts/sora-latin.woff2',
   variable: '--font-sora',
-  subsets: ['latin'],
-  weight: ['200', '300', '400', '500', '600'],
+  weight: '200 600',
+  style: 'normal',
   display: 'swap',
 })
 
