@@ -45,7 +45,7 @@ export const CADENCE_AMENITIES = [
     features: [
       'Pool Complex splash pad (~2,000 sq ft)',
       'Second splash pad near play areas',
-      'Family-friendly water play',
+      'Water play at two locations',
       'Part of Central Park / pool complex',
     ],
   },
