@@ -75,6 +75,8 @@ export default function FAQsPage() {
                       >
                         <button
                           onClick={() => toggleQuestion(catIndex, qIndex)}
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-answer-${key}`}
                           className="w-full px-6 py-4 text-left flex items-center justify-between bg-white hover:bg-gray-50 transition-colors"
                         >
                           <span className="font-semibold text-gray-900 pr-4">
@@ -92,13 +94,15 @@ export default function FAQsPage() {
                             />
                           )}
                         </button>
-                        {isOpen && (
-                          <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                            <p className="faq-answer text-gray-700 leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        )}
+                        <div
+                          id={`faq-answer-${key}`}
+                          hidden={!isOpen}
+                          className="px-6 py-4 bg-gray-50 border-t border-gray-200"
+                        >
+                          <p className="faq-answer text-gray-700 leading-relaxed">
+                            {faq.answer}
+                          </p>
+                        </div>
                       </div>
                     )
                   })}
