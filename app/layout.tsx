@@ -11,6 +11,7 @@ import { LocalBusinessSchema } from '../components/schema/local-business'
 import { WebsiteSchema } from '../components/schema/website-schema'
 import { GeoMeta } from '../components/schema/geo-meta'
 import { cfImage, SITE_IMAGES } from '@/lib/cloudflare-images'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 
 const HERO_IMAGE = cfImage(SITE_IMAGES.hero.homepage, 'hero')
@@ -115,6 +116,7 @@ export default function RootLayout({
             <ScrollToTop />
           </ThemeProvider>
         </CalendlyProvider>
+        <SpeedInsights />
       </body>
     </html>
   )
