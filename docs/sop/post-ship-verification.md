@@ -22,3 +22,9 @@ Community label should be **Cadence** (not “Cadence Henderson”) in the check
 ## Weekly ship (2026-11-30)
 
 Homepage CTA: **What's my Cadence home worth?** → `/sell-in-cadence#valuation-heading` (once, in `key-facts-section.tsx`).
+
+**Production (Dec 2026):** `dabcfec` on `main` — PR #21 LCP/GSC hub nav integrated; deploy `dpl_6rZuwu8XPMUPaur7RheDdXCnLPRh` READY. Verify CTA + `nav` “Cadence neighborhoods” on www before closing the loop.
+
+**PR #14:** unique CF section photos — merge separately after preview (conflicts with LCP/image stack).
+
+**Open follow-ups (Janet):** 555 placeholder phones; hyperlocal checker label **Cadence** (off-repo); run `./scripts/verify-sitemap-locs.sh` from a machine with working TLS to origin.
