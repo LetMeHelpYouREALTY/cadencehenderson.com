@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { Navigation } from '@/components/cadence/navigation'
 import { Footer } from '@/components/cadence/footer'
 import { PageAeo } from '@/components/cadence/page-aeo'
+import { NewsArticleSchema } from '@/components/schema/news-article'
 import { Button } from '@/components/ui/button'
 import { CONTACT_INFO } from '@/components/cadence/contact-info'
 import { Calendar, ArrowLeft, Phone } from 'lucide-react'
@@ -59,18 +60,14 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
       <article className="py-12">
         <div className="container mx-auto px-4 max-w-3xl">
-          <Button
-            variant="ghost"
-            className="mb-6 -ml-2 text-indigo-900"
-            asChild
-          >
+          <Button variant="ghost" className="mb-6 -ml-2 text-indigo-900" asChild>
             <Link href="/news">
               <ArrowLeft size={16} className="mr-2" />
               All Cadence news
             </Link>
           </Button>
 
-          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-800 mb-4">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600 mb-4">
             <span className="inline-flex items-center">
               <Calendar size={14} className="mr-1" />
               {article.date}
@@ -88,7 +85,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
             <div className="relative w-full h-64 md:h-96 mb-8 rounded-lg overflow-hidden bg-gray-100">
               <Image
                 src={article.image}
-                alt=""
+                alt={`${article.title} — Cadence Henderson NV 89011`}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"
@@ -103,13 +100,13 @@ export default async function NewsArticlePage({ params }: PageProps) {
               dangerouslySetInnerHTML={{ __html: article.contentHtml }}
             />
           ) : (
-            <p className="text-lg text-gray-900">{article.excerpt}</p>
+            <p className="text-lg text-gray-700">{article.excerpt}</p>
           )}
 
           <div className="mt-12 pt-8 border-t border-gray-200">
-            <p className="text-gray-900 mb-4">
-              Tour Cadence Henderson with Dr. Jan Duffy, REALTOR® — new homes
-              and resale in NV 89011.
+            <p className="text-gray-700 mb-4">
+              Tour Cadence Henderson with Dr. Jan Duffy, REALTOR® — new homes and
+              resale in NV 89011.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button className="bg-indigo-900 hover:bg-indigo-800" asChild>
@@ -129,6 +126,13 @@ export default async function NewsArticlePage({ params }: PageProps) {
         </div>
       </article>
 
+      <NewsArticleSchema
+        slug={article.slug}
+        title={article.title}
+        description={article.excerpt.slice(0, 160)}
+        dateIso={article.dateIso}
+        image={article.image}
+      />
       <PageAeo
         path={`/news/${article.slug}`}
         name={`${article.title} | Cadence Henderson NV 89011`}
@@ -141,10 +145,13 @@ export default async function NewsArticlePage({ params }: PageProps) {
           {
             question: 'Where can I read more Cadence news?',
             answer:
-              'Browse all Cadence community news on the News page at cadencehenderson.com/news.',
+              'Browse all Cadence community news on the News page at https://www.cadencehenderson.com/news.',
           },
         ]}
-        breadcrumbs={[{ name: 'News', path: '/news' }, { name: article.title }]}
+        breadcrumbs={[
+          { name: 'News', path: '/news' },
+          { name: article.title },
+        ]}
         faqHeading="About this Cadence news article"
       />
       <Footer />

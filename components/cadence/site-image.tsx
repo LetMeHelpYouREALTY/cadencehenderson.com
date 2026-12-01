@@ -12,28 +12,24 @@ type SiteImageProps = {
   height?: number
   priority?: boolean
   sizes?: string
+  srcSet?: string
   loading?: 'lazy' | 'eager'
 }
 
-type LoadStage = 'cloudflare' | 'git' | 'git-raster' | 'placeholder'
+type LoadStage = 'cloudflare' | 'git' | 'git-alt' | 'placeholder'
 
-function initialStage(
-  src: string,
-  priority: boolean | undefined,
-  gitSrc: string,
-): LoadStage {
+function initialStage(src: string): LoadStage {
   if (!src || src.startsWith('data:')) return 'placeholder'
   if (src.startsWith('/') && !src.startsWith('//')) return 'git'
-  // Priority/LCP: start on git WebP so a Cloudflare Images 404 cannot delay paint.
-  // Non-priority keeps Cloudflare-first (SOP primary delivery).
-  if (priority && gitSrc.startsWith('/') && gitSrc !== src) return 'git'
   return 'cloudflare'
 }
 
-function rasterSibling(gitSrc: string): string | null {
-  if (!gitSrc.startsWith('/') || !/\.webp$/i.test(gitSrc)) return null
-  // Prefer .jpg sibling; SiteImage only needs one raster retry path.
-  return gitSrc.replace(/\.webp$/i, '.jpg')
+/** Prefer WebP git assets; fall back to JPEG/PNG sibling if WebP 404s. */
+function gitAltSrc(gitSrc: string): string | null {
+  if (!gitSrc.startsWith('/')) return null
+  if (/\.webp$/i.test(gitSrc)) return gitSrc.replace(/\.webp$/i, '.jpg')
+  if (/\.jpe?g$/i.test(gitSrc)) return gitSrc.replace(/\.(jpe?g)$/i, '.webp')
+  return null
 }
 
 function resolveSrc(src: string, gitSrc: string, stage: LoadStage): string {
@@ -41,16 +37,15 @@ function resolveSrc(src: string, gitSrc: string, stage: LoadStage): string {
   if (stage === 'git') {
     return gitSrc.startsWith('/') ? gitSrc : PLACEHOLDER_IMAGE
   }
-  if (stage === 'git-raster') {
-    return rasterSibling(gitSrc) ?? PLACEHOLDER_IMAGE
+  if (stage === 'git-alt') {
+    return gitAltSrc(gitSrc) ?? PLACEHOLDER_IMAGE
   }
   return src || PLACEHOLDER_IMAGE
 }
 
 /**
  * Cloudflare Images is primary (`imagedelivery.net`). Git `public/images/` is backup.
- * Priority images paint from git first (avoids CF 404 on LCP), then stay on git.
- * One swap per failure for lazy images: Cloudflare 404 → git → jpg sibling → SVG placeholder.
+ * One swap per failure: Cloudflare 404 → git path → SVG placeholder. No retry loops.
  */
 export function SiteImage({
   src,
@@ -61,21 +56,19 @@ export function SiteImage({
   height,
   priority,
   sizes,
+  srcSet,
   loading,
 }: SiteImageProps) {
   const gitSrc = gitFallbackFromSrc(src)
   const canGitFallback = gitSrc.startsWith('/') && gitSrc !== src
-  const [stage, setStage] = useState<LoadStage>(() =>
-    initialStage(src, priority, gitSrc),
-  )
+  const [stage, setStage] = useState<LoadStage>(() => initialStage(src))
   const imgRef = useRef<HTMLImageElement>(null)
   const resolved = resolveSrc(src, gitSrc, stage)
   const fillClass = fill ? 'absolute inset-0 h-full w-full object-cover' : ''
-  const resolvedSizes = sizes ?? (fill ? '100vw' : undefined)
 
   useEffect(() => {
-    setStage(initialStage(src, priority, gitSrc))
-  }, [src, priority, gitSrc])
+    setStage(initialStage(src))
+  }, [src])
 
   useEffect(() => {
     const el = imgRef.current
@@ -83,7 +76,9 @@ export function SiteImage({
     if (el.complete && el.naturalWidth === 0) {
       setStage((current) => {
         if (current === 'cloudflare' && canGitFallback) return 'git'
-        if (current === 'git' && rasterSibling(gitSrc)) return 'git-raster'
+        if ((current === 'git' || current === 'git-alt') && gitAltSrc(gitSrc)) {
+          return current === 'git' ? 'git-alt' : 'placeholder'
+        }
         return 'placeholder'
       })
     }
@@ -96,15 +91,16 @@ export function SiteImage({
       alt={alt}
       width={fill ? undefined : width}
       height={fill ? undefined : height}
-      sizes={resolvedSizes}
+      sizes={sizes ?? (fill ? '100vw' : undefined)}
+      srcSet={srcSet}
       className={[fillClass, className].filter(Boolean).join(' ')}
       fetchPriority={priority ? 'high' : undefined}
-      loading={priority ? 'eager' : (loading ?? 'lazy')}
-      decoding={priority ? 'sync' : 'async'}
+      loading={priority ? 'eager' : loading ?? 'lazy'}
+      decoding={priority ? 'async' : 'async'}
       onError={() => {
         setStage((current) => {
           if (current === 'cloudflare' && canGitFallback) return 'git'
-          if (current === 'git' && rasterSibling(gitSrc)) return 'git-raster'
+          if (current === 'git' && gitAltSrc(gitSrc)) return 'git-alt'
           return 'placeholder'
         })
       }}

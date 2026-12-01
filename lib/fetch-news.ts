@@ -1,10 +1,15 @@
 /**
  * Fetch news from cadencenv.com WordPress REST API.
  * Articles are served on-site at /news/[slug] (no off-site deep links).
- * Uses _embed for featured images. Next.js fetch cache revalidates hourly.
+ * Featured images use original on-site WebP (from H1/H2/H3 + content), not WP media.
+ * Next.js fetch cache revalidates hourly.
  */
 
 import { CADENCE_NEWS_FALLBACK } from './cadence-news-fallback'
+import {
+  resolveNewsImage,
+  stripContentImages,
+} from './news-images'
 
 const WORDPRESS_API = 'https://cadencenv.com/wp-json/wp/v2/posts'
 
@@ -44,7 +49,7 @@ function decodeEntities(html: string): string {
   return html
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, h) =>
-      String.fromCharCode(parseInt(h, 16)),
+      String.fromCharCode(parseInt(h, 16))
     )
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -66,7 +71,7 @@ export function stripHtml(html: string): string {
     html
       .replace(/<script[\s\S]*?<\/script>/gi, '')
       .replace(/<style[\s\S]*?<\/style>/gi, '')
-      .replace(/<[^>]*>/g, ''),
+      .replace(/<[^>]*>/g, '')
   )
     .replace(/\s+/g, ' ')
     .trim()
@@ -74,12 +79,14 @@ export function stripHtml(html: string): string {
 
 /** Light sanitize for trusted cadencenv.com WordPress HTML. */
 export function sanitizeWpHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '')
-    .replace(/javascript:/gi, '')
-    .trim()
+  return stripContentImages(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '')
+      .replace(/javascript:/gi, '')
+      .trim()
+  )
 }
 
 function formatDate(iso: string): string {
@@ -99,7 +106,7 @@ function formatDate(iso: string): string {
 function parsePost(post: WpPost): NewsArticle {
   const rawCategory = post._embedded?.['wp:term']?.[0]?.[0]?.name ?? 'News'
   const category = rawCategory === 'Uncategorized' ? 'News' : rawCategory
-  const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
+  const remoteImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
   const contentHtml = post.content?.rendered
     ? sanitizeWpHtml(post.content.rendered)
     : undefined
@@ -113,7 +120,7 @@ function parsePost(post: WpPost): NewsArticle {
     date: formatDate(post.date),
     dateIso: post.date.slice(0, 10),
     category,
-    image,
+    image: resolveNewsImage(post.slug, remoteImage),
     contentHtml,
   }
 }
@@ -146,10 +153,13 @@ export async function fetchNews(perPage = 12): Promise<NewsArticle[]> {
 
 /**
  * Fetch a single article by slug (live API, then fallback).
+ * Prefer fallback content when it has a local generated image + structured HTML.
  */
 export async function fetchNewsBySlug(
-  slug: string,
+  slug: string
 ): Promise<NewsArticle | null> {
+  const fallback = NEWS_FALLBACK.find((a) => a.slug === slug) ?? null
+
   try {
     const url = `${WORDPRESS_API}?slug=${encodeURIComponent(slug)}&_embed`
     const res = await fetch(url, {
@@ -161,13 +171,24 @@ export async function fetchNewsBySlug(
 
     if (res.ok) {
       const posts: WpPost[] = await res.json()
-      if (posts[0]) return parsePost(posts[0])
+      if (posts[0]) {
+        const live = parsePost(posts[0])
+        // Keep local generated image + cleaned fallback body when present
+        if (fallback?.image?.startsWith('/images/news/')) {
+          return {
+            ...live,
+            image: fallback.image,
+            contentHtml: fallback.contentHtml ?? live.contentHtml,
+          }
+        }
+        return live
+      }
     }
   } catch {
     // use fallback below
   }
 
-  return NEWS_FALLBACK.find((a) => a.slug === slug) ?? null
+  return fallback
 }
 
 export function getNewsFallbackSlugs(): string[] {

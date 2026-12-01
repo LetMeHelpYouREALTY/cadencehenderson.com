@@ -64,11 +64,11 @@ export type SitemapEntry = {
 }
 
 /**
- * Legacy paths that next.config.ts still redirects on-site. Keep out of the sitemap
- * so Search Console does not report "Page with redirect".
+ * Paths that permanently redirect elsewhere. Do not list these in sitemap.xml
+ * (Search Console "Page with redirect").
  */
 const REDIRECTED_PATH =
-  /^\/(black-friday|lifestyle\/shopping-entertainment(\/.*)?|cadence-animal-hospital|admin(\/.*)?)$/
+  /^\/(black-friday|lifestyle\/shopping-entertainment(\/.*)?|cadence-animal-hospital)$/
 
 export function getSitemapEntries(): SitemapEntry[] {
   const base = SITEMAP_BASE_URL
@@ -78,78 +78,18 @@ export function getSitemapEntries(): SitemapEntry[] {
 
   const mainPages: SitemapEntry[] = [
     { url: base, lastModified: now, changeFrequency: 'daily', priority: 1 },
-    {
-      url: `${base}/new-homes`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/rentals`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/lifestyle`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/news`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/realtors`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/contact`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/maps`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/residents`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${base}/gallery`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${base}/faqs`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/past-homesales`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${base}/sell-in-cadence`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
+    { url: `${base}/new-homes`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/rentals`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/lifestyle`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/news`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/realtors`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/maps`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/residents`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/gallery`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/faqs`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/past-homesales`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/sell-in-cadence`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
   ]
 
   const rentalPages: SitemapEntry[] = RENTAL_COMMUNITIES.map((slug) => ({
@@ -193,8 +133,8 @@ export function getSitemapEntries(): SitemapEntry[] {
       url: `${base}/news/${slug}`,
       lastModified: now,
       changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    }),
+      priority: 0.7,
+    })
   )
 
   return [

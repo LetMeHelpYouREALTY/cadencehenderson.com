@@ -10,15 +10,10 @@ import { Footer } from '@/components/cadence/footer'
 import { PageAeo } from '@/components/cadence/page-aeo'
 import { Button } from '@/components/ui/button'
 import { CONTACT_INFO, HOA_CONTACT } from '@/components/cadence/contact-info'
-import {
-  Newspaper,
-  Calendar,
-  Image as ImageIcon,
-  Phone,
-  Mail,
-} from 'lucide-react'
+import { Newspaper, Calendar, Image as ImageIcon, Phone, Mail } from 'lucide-react'
 import { cfImage, SITE_IMAGES } from '@/lib/cloudflare-images'
 import { fetchNews } from '@/lib/fetch-news'
+import { ItemListSchema } from '@/components/schema/item-list'
 
 const NEWS_FAQS = [
   {
@@ -58,9 +53,9 @@ export default async function NewsPage() {
             <h2 className="text-3xl font-bold text-gray-900 mb-3">
               Latest from Cadence
             </h2>
-            <p className="text-lg text-gray-800">
-              Community news mirrored from the official Cadence feed.
-              Association operations and new lifestyle dates:{' '}
+            <p className="text-lg text-gray-600">
+              Community news mirrored from the official Cadence feed. Association
+              operations and new lifestyle dates:{' '}
               <a
                 href={`tel:${HOA_CONTACT.phone.replace(/-/g, '')}`}
                 className="text-indigo-900 underline"
@@ -89,7 +84,7 @@ export default async function NewsPage() {
                     {article.image ? (
                       <Image
                         src={article.image}
-                        alt=""
+                        alt={`${article.title} — Cadence Henderson NV 89011`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover hover:scale-105 transition-transform duration-300"
@@ -104,7 +99,7 @@ export default async function NewsPage() {
                   </div>
                 </Link>
                 <div className="p-6">
-                  <div className="flex items-center gap-4 text-sm text-gray-800 mb-3">
+                  <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
                     <span className="inline-flex items-center">
                       <Calendar size={14} className="mr-1" />
                       {article.date}
@@ -118,7 +113,7 @@ export default async function NewsPage() {
                       {article.title}
                     </Link>
                   </h3>
-                  <p className="text-gray-900 mb-4 line-clamp-3">
+                  <p className="text-gray-700 mb-4 line-clamp-3">
                     {article.excerpt}
                   </p>
                   <Button
@@ -141,7 +136,7 @@ export default async function NewsPage() {
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Photo Gallery
             </h2>
-            <p className="text-xl text-gray-800">
+            <p className="text-xl text-gray-600">
               Explore life in Cadence through our community photo gallery
             </p>
           </div>
@@ -167,11 +162,7 @@ export default async function NewsPage() {
           </div>
 
           <div className="text-center mt-8">
-            <Button
-              size="lg"
-              className="bg-indigo-900 hover:bg-indigo-800"
-              asChild
-            >
+            <Button size="lg" className="bg-indigo-900 hover:bg-indigo-800" asChild>
               <Link href="/gallery">
                 <ImageIcon className="mr-2" size={20} />
                 View Full Gallery
@@ -186,9 +177,7 @@ export default async function NewsPage() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
               <Newspaper size={48} className="mx-auto mb-4" />
-              <h2 className="text-3xl font-bold mb-4">
-                Tour Cadence with a local guide
-              </h2>
+              <h2 className="text-3xl font-bold mb-4">Tour Cadence with a local guide</h2>
               <p className="text-xl text-white mb-6">
                 Schedule a call with Dr. Jan Duffy for new homes, resale, and
                 village tours in Cadence Henderson NV 89011.
@@ -222,6 +211,18 @@ export default async function NewsPage() {
         </div>
       </section>
 
+      <ItemListSchema
+        path="/news"
+        name="Cadence Henderson news articles"
+        description="Official Cadence master-planned community news mirrored on cadencehenderson.com."
+        itemType="NewsArticle"
+        items={articles.map((article) => ({
+          name: article.title,
+          url: article.link,
+          description: article.excerpt.slice(0, 160),
+          image: article.image,
+        }))}
+      />
       <PageAeo
         path="/news"
         name="News | Cadence Henderson NV 89011"

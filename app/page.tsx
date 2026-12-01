@@ -5,8 +5,10 @@ import { Navigation } from '@/components/cadence/navigation'
 import { Hero } from '@/components/cadence/hero'
 import { KeyFactsSection } from '@/components/cadence/key-facts-section'
 import { MarketSnapshotSection } from '@/components/cadence/market-snapshot-section'
-import { RealScoutOfficeListings } from '@/components/idx/realscout-office-listings'
+import { DeferredRealScoutListings } from '@/components/cadence/deferred-realscout-listings'
 import { HomeFinder } from '@/components/cadence/home-finder'
+import { AmenitiesSection } from '@/components/cadence/amenities-section'
+import { LifestyleSection } from '@/components/cadence/lifestyle-section'
 import { ServicesSection } from '@/components/cadence/services-section'
 import { RealtorsSection } from '@/components/cadence/realtors-section'
 import { NewsSection } from '@/components/cadence/news-section'
@@ -16,21 +18,21 @@ import { Footer } from '@/components/cadence/footer'
 import { PageGraphSchema } from '@/components/schema/page-graph'
 import { HOME_FAQS } from '@/lib/page-aeo'
 
-/** Client-only below-fold islands — keep off the critical JS path. */
-const AmenitiesSection = dynamic(() =>
-  import('@/components/cadence/amenities-section').then(
-    (m) => m.AmenitiesSection,
-  ),
-)
-const LifestyleSection = dynamic(() =>
-  import('@/components/cadence/lifestyle-section').then(
-    (m) => m.LifestyleSection,
-  ),
-)
-const ScheduleConsultationSection = dynamic(() =>
-  import('@/components/cadence/schedule-consultation-section').then(
-    (m) => m.ScheduleConsultationSection,
-  ),
+/** Keep Calendly booking JS out of the initial homepage chunk. */
+const ScheduleConsultationSection = dynamic(
+  () =>
+    import('@/components/cadence/schedule-consultation-section').then(
+      (m) => m.ScheduleConsultationSection,
+    ),
+  {
+    loading: () => (
+      <section className="py-24 bg-cadence-ink" aria-hidden>
+        <div className="container mx-auto px-4">
+          <div className="mx-auto h-40 max-w-4xl animate-pulse bg-white/10" />
+        </div>
+      </section>
+    ),
+  },
 )
 
 const BASE = 'https://www.cadencehenderson.com'
@@ -38,7 +40,8 @@ const BASE = 'https://www.cadencehenderson.com'
 const OG_IMAGE = '/og-image.jpg'
 
 const HOME_TITLE = 'Cadence Henderson New Homes | Dr. Jan Duffy'
-const HOME_DESCRIPTION = `Free buyer representation for new homes in Cadence Henderson NV 89011. 9 builders, $300K–$700K+. Builder pays the fee. Call Dr. Jan Duffy ${CONTACT_INFO.phone}.`
+const HOME_DESCRIPTION =
+  `Free buyer representation for new homes in Cadence Henderson NV 89011. 9 builders, $300K–$700K+. Builder pays the fee. Call Dr. Jan Duffy ${CONTACT_INFO.phone}.`
 
 // ISR: fresh builder/data hourly for GEO and indexing
 export const revalidate = 3600
@@ -82,7 +85,7 @@ export default function HomePage() {
       <Navigation />
       <Hero />
       <KeyFactsSection />
-      <RealScoutOfficeListings />
+      <DeferredRealScoutListings />
 
       <main id="homepage-content" className="scroll-mt-20" role="main">
         <MarketSnapshotSection />
