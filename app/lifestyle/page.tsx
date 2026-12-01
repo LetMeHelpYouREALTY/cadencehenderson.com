@@ -76,6 +76,25 @@ const lifestyleFeatures = [
   },
 ]
 
+const LIFESTYLE_FAQS = [
+  {
+    q: 'What amenities does Cadence Henderson have?',
+    a: amenitiesFaqAnswer(),
+  },
+  {
+    q: 'What events happen in Cadence Henderson?',
+    a: eventsFaqAnswer(),
+  },
+  {
+    q: 'What schools serve Cadence Henderson NV 89011?',
+    a: 'Cadence Henderson is served by Cadence Elementary (on-site), Legacy Traditional, and Clark County schools. Green Valley High School and Henderson middle schools are nearby.',
+  },
+  {
+    q: 'Is there shopping near Cadence Henderson?',
+    a: 'Yes. Galleria at Sunset, Cadence Marketplace, and Sunset Station are near Cadence Henderson NV 89011. Grocery, dining, and retail are 5–10 minutes away.',
+  },
+]
+
 export default function LifestylePage() {
   return (
     <div className="min-h-screen bg-white">
@@ -326,62 +345,16 @@ export default function LifestylePage() {
                 __html: JSON.stringify({
                   '@context': 'https://schema.org',
                   '@type': 'FAQPage',
-                  mainEntity: [
-                    {
-                      '@type': 'Question',
-                      name: 'What amenities does Cadence Henderson have?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: amenitiesFaqAnswer(),
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'What events happen in Cadence Henderson?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: eventsFaqAnswer(),
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'What schools serve Cadence Henderson NV 89011?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Cadence Henderson is served by Cadence Elementary (on-site), Legacy Traditional, and Clark County schools. Green Valley High School and Henderson middle schools are nearby.',
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'Is there shopping near Cadence Henderson?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Yes. Galleria at Sunset, Cadence Marketplace, and Sunset Station are near Cadence Henderson NV 89011. Grocery, dining, and retail are 5–10 minutes away.',
-                      },
-                    },
-                  ],
+                  mainEntity: LIFESTYLE_FAQS.map(({ q, a }) => ({
+                    '@type': 'Question',
+                    name: q,
+                    acceptedAnswer: { '@type': 'Answer', text: a },
+                  })),
                 }),
               }}
             />
             <div className="space-y-4">
-              {[
-                {
-                  q: 'What amenities does Cadence Henderson have?',
-                  a: amenitiesFaqAnswer(),
-                },
-                {
-                  q: 'What events happen in Cadence Henderson?',
-                  a: eventsFaqAnswer(),
-                },
-                {
-                  q: 'What schools serve Cadence Henderson NV 89011?',
-                  a: 'Cadence Elementary (on-site), Legacy Traditional, and Clark County schools. Green Valley High School nearby.',
-                },
-                {
-                  q: 'Is there shopping near Cadence Henderson?',
-                  a: 'Yes. Galleria at Sunset, Cadence Marketplace, and Sunset Station are 5–10 minutes from Cadence Henderson NV 89011.',
-                },
-              ].map(({ q, a }) => (
+              {LIFESTYLE_FAQS.map(({ q, a }) => (
                 <details
                   key={q}
                   className="group border border-gray-200 rounded-lg p-5 cursor-pointer bg-gray-50"

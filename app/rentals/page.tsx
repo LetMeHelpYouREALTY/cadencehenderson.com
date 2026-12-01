@@ -66,6 +66,25 @@ const rentalCommunities = [
   },
 ]
 
+const RENTALS_FAQS = [
+  {
+    q: 'What rentals are available in Cadence Henderson?',
+    a: `Cadence Henderson NV 89011 offers single-family rental homes and apartment rentals through several operators. American Homes 4 Rent (AMH) offers single-family homes, Element 12 offers apartment-style rentals, and Adler provides additional options. Prices typically range from $1,500–$2,800/month. Call ${CONTACT_INFO.phone} for current Cadence Henderson rental availability.`,
+  },
+  {
+    q: 'How much is rent in Cadence Henderson 89011?',
+    a: `Rental prices in Cadence Henderson NV 89011 vary by property type and size. Apartment rentals start around $1,500/month; single-family rental homes typically range from $1,800–$2,800/month. Contact us at ${CONTACT_INFO.phone} for current Cadence Henderson rental listings and pricing.`,
+  },
+  {
+    q: 'Are there pet-friendly rentals in Cadence Henderson?',
+    a: `Yes, several Cadence Henderson NV 89011 rental communities are pet-friendly. American Homes 4 Rent (AMH) offers pet-friendly options, and Cadence living amenities include a dog park. Contact ${CONTACT_INFO.phone} for specific pet policy details.`,
+  },
+  {
+    q: 'Do rental homes in Cadence Henderson include community amenities?',
+    a: 'Cadence Henderson 89011 residents — including many renters — may use community amenities such as Central Park, the resident pool (Master Association Card), splash pads, Fitness Court, pickleball, trails, and the dog park, subject to the rental agreement and Association access terms. Confirm access with the property manager and Cadence Master Association at 702-605-3111.',
+  },
+]
+
 export default function RentalsPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -282,62 +301,16 @@ export default function RentalsPage() {
                 __html: JSON.stringify({
                   '@context': 'https://schema.org',
                   '@type': 'FAQPage',
-                  mainEntity: [
-                    {
-                      '@type': 'Question',
-                      name: 'What rentals are available in Cadence Henderson?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Cadence Henderson NV 89011 offers single-family rental homes and apartment rentals through several operators. American Homes 4 Rent (AMH) offers single-family homes, Element 12 offers apartment-style rentals, and Adler provides additional options. Prices typically range from $1,500–$2,800/month. Call ${CONTACT_INFO.phone} for current Cadence Henderson rental availability.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'How much is rent in Cadence Henderson 89011?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Rental prices in Cadence Henderson NV 89011 vary by property type and size. Apartment rentals start around $1,500/month; single-family rental homes typically range from $1,800–$2,800/month. Contact us at ${CONTACT_INFO.phone} for current Cadence Henderson rental listings and pricing.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'Are there pet-friendly rentals in Cadence Henderson?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Yes, several Cadence Henderson NV 89011 rental communities are pet-friendly. American Homes 4 Rent (AMH) offers pet-friendly options, and Cadence living amenities include a dog park. Contact ${CONTACT_INFO.phone} for specific pet policy details.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'Do rental homes in Cadence Henderson include community amenities?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Cadence Henderson 89011 residents — including many renters — may use community amenities such as Central Park, the resident pool (Master Association Card), splash pads, Fitness Court, pickleball, trails, and the dog park, subject to the rental agreement and Association access terms. Confirm access with the property manager and Cadence Master Association at 702-605-3111.',
-                      },
-                    },
-                  ],
+                  mainEntity: RENTALS_FAQS.map(({ q, a }) => ({
+                    '@type': 'Question',
+                    name: q,
+                    acceptedAnswer: { '@type': 'Answer', text: a },
+                  })),
                 }),
               }}
             />
             <div className="space-y-4">
-              {[
-                {
-                  q: 'What rentals are available in Cadence Henderson?',
-                  a: `Cadence Henderson NV 89011 offers single-family rental homes and apartment rentals through AMH (American Homes 4 Rent), Element 12, and Adler. Prices typically range from $1,500–$2,800/month. Call ${CONTACT_INFO.phone} for current rental availability.`,
-                },
-                {
-                  q: 'How much is rent in Cadence Henderson 89011?',
-                  a: `Rental prices in Cadence Henderson NV 89011 range from about $1,500/month for apartments to $1,800–$2,800/month for single-family homes. Contact us at ${CONTACT_INFO.phone} for current listings.`,
-                },
-                {
-                  q: 'Are there pet-friendly rentals in Cadence Henderson?',
-                  a: `Yes, several Cadence Henderson NV 89011 rental communities are pet-friendly, including AMH options. Cadence living amenities include a dog park. Contact ${CONTACT_INFO.phone} for specific pet policy details.`,
-                },
-                {
-                  q: 'Do rental homes in Cadence Henderson include community amenities?',
-                  a: 'Cadence Henderson 89011 residents — including many renters — may use amenities such as Central Park, the resident pool (Master Association Card), splash pads, Fitness Court, pickleball, trails, and the dog park, subject to the rental agreement and Association access terms. Confirm with the property manager and Cadence Master Association at 702-605-3111.',
-                },
-              ].map(({ q, a }) => (
+              {RENTALS_FAQS.map(({ q, a }) => (
                 <details
                   key={q}
                   className="group border border-gray-200 rounded-lg p-5 cursor-pointer"

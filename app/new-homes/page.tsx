@@ -85,6 +85,25 @@ const builders = [
   },
 ]
 
+const NEW_HOMES_FAQS = [
+  {
+    q: 'What new homes are available in Cadence Henderson?',
+    a: `Cadence Henderson NV 89011 has 8 active homebuilders offering new construction ranging from townhomes to estate homes. Current builders include Beazer, Century Communities, D.R. Horton, Lennar, Richmond American, StoryBook, Taylor Morrison, and Woodside Homes. Call ${CONTACT_INFO.phone} for current availability.`,
+  },
+  {
+    q: 'Which builders are in Cadence Henderson 89011?',
+    a: 'Cadence Henderson 89011 features 8 award-winning builders: Beazer Homes, Century Communities, D.R. Horton, Lennar, Richmond American Homes, StoryBook Homes, Taylor Morrison, and Woodside Homes. Each offers unique floor plans, design options, and price ranges in Cadence Henderson NV.',
+  },
+  {
+    q: 'What is the price range for new homes in Cadence Henderson NV?',
+    a: `New home prices in Cadence Henderson range from approximately $300,000 for townhomes to $650,000+ for larger single-family and estate homes. Most new construction in Cadence Henderson 89011 prices between $380K and $550K. Visit the Welcome Center at ${CONTACT_INFO.welcomeCenter} to tour model homes.`,
+  },
+  {
+    q: 'Can I tour model homes in Cadence Henderson 7 days a week?',
+    a: `Yes! New home model tours in Cadence Henderson are available every day from 10 AM to 6 PM. Our REALTOR® on-site can guide you through all 8 builders in one visit. Call ${CONTACT_INFO.phone} or schedule online.`,
+  },
+]
+
 export default function NewHomesPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -337,62 +356,16 @@ export default function NewHomesPage() {
                 __html: JSON.stringify({
                   '@context': 'https://schema.org',
                   '@type': 'FAQPage',
-                  mainEntity: [
-                    {
-                      '@type': 'Question',
-                      name: 'What new homes are available in Cadence Henderson?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Cadence Henderson NV 89011 has 8 active homebuilders offering new construction ranging from townhomes to estate homes. Current builders include Beazer, Century Communities, D.R. Horton, Lennar, Richmond American, StoryBook, Taylor Morrison, and Woodside Homes. Call ${CONTACT_INFO.phone} for current availability.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'Which builders are in Cadence Henderson 89011?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Cadence Henderson 89011 features 8 award-winning builders: Beazer Homes, Century Communities, D.R. Horton, Lennar, Richmond American Homes, StoryBook Homes, Taylor Morrison, and Woodside Homes. Each offers unique floor plans, design options, and price ranges in Cadence Henderson NV.',
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'What is the price range for new homes in Cadence Henderson NV?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `New home prices in Cadence Henderson range from approximately $300,000 for townhomes to $650,000+ for larger single-family and estate homes. Most new construction in Cadence Henderson 89011 prices between $380K and $550K. Visit the Welcome Center at ${CONTACT_INFO.welcomeCenter} to tour model homes.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'Can I tour model homes in Cadence Henderson 7 days a week?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Yes! New home model tours in Cadence Henderson are available every day from 10 AM to 6 PM. Our REALTOR® on-site can guide you through all 8 builders in one visit. Call ${CONTACT_INFO.phone} or schedule online.`,
-                      },
-                    },
-                  ],
+                  mainEntity: NEW_HOMES_FAQS.map(({ q, a }) => ({
+                    '@type': 'Question',
+                    name: q,
+                    acceptedAnswer: { '@type': 'Answer', text: a },
+                  })),
                 }),
               }}
             />
             <div className="space-y-4">
-              {[
-                {
-                  q: 'What new homes are available in Cadence Henderson?',
-                  a: `Cadence Henderson NV 89011 has 8 active homebuilders offering new construction ranging from townhomes to estate homes. Current builders include Beazer, Century Communities, D.R. Horton, Lennar, Richmond American, StoryBook, Taylor Morrison, and Woodside Homes. Call ${CONTACT_INFO.phone} for current availability.`,
-                },
-                {
-                  q: 'Which builders are in Cadence Henderson 89011?',
-                  a: 'Cadence Henderson 89011 features 8 award-winning builders: Beazer Homes, Century Communities, D.R. Horton, Lennar, Richmond American Homes, StoryBook Homes, Taylor Morrison, and Woodside Homes. Each offers unique floor plans, design options, and price ranges.',
-                },
-                {
-                  q: 'What is the price range for new homes in Cadence Henderson NV?',
-                  a: 'New home prices in Cadence Henderson range from approximately $300,000 for townhomes to $650,000+ for larger single-family and estate homes. Most new construction in Cadence Henderson 89011 prices between $380K and $550K.',
-                },
-                {
-                  q: 'Can I tour model homes in Cadence Henderson 7 days a week?',
-                  a: `Yes! New home model tours in Cadence Henderson are available every day from 10 AM to 6 PM. Our REALTOR® on-site can guide you through all 8 builders in one visit. Call ${CONTACT_INFO.phone} or schedule online.`,
-                },
-              ].map(({ q, a }) => (
+              {NEW_HOMES_FAQS.map(({ q, a }) => (
                 <details
                   key={q}
                   className="group border border-gray-200 rounded-lg p-5 cursor-pointer"

@@ -30,6 +30,25 @@ export const metadata: Metadata = {
   },
 }
 
+const MAPS_FAQS = [
+  {
+    q: 'Where is Cadence Henderson located?',
+    a: `Cadence Henderson is at Bicentennial Pkwy & Paseo Verde, Henderson NV 89011. The real estate office is at ${CONTACT_INFO.welcomeCenter}.`,
+  },
+  {
+    q: 'How do I get directions to Cadence Henderson?',
+    a: `Get directions by clicking Get Directions on this page or searching ${CONTACT_INFO.welcomeCenter} in Google Maps. About 20 minutes from the Las Vegas Strip.`,
+  },
+  {
+    q: 'What landmarks are near Cadence Henderson NV 89011?',
+    a: 'Cadence Henderson NV 89011 is 15 minutes from Harry Reid Airport, 20 minutes from the Las Vegas Strip, and 15 minutes from Lake Mead. Galleria at Sunset mall is 5 minutes away.',
+  },
+  {
+    q: 'What are the Cadence Henderson office hours?',
+    a: `The Cadence Henderson real estate office at ${CONTACT_INFO.welcomeCenter} is open 10AM–6PM daily. Call ${CONTACT_INFO.phone} before visiting.`,
+  },
+]
+
 export default function MapsPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -256,62 +275,16 @@ export default function MapsPage() {
                 __html: JSON.stringify({
                   '@context': 'https://schema.org',
                   '@type': 'FAQPage',
-                  mainEntity: [
-                    {
-                      '@type': 'Question',
-                      name: 'Where is Cadence Henderson located?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Cadence Henderson is at Bicentennial Pkwy & Paseo Verde, Henderson NV 89011. The real estate office is at ${CONTACT_INFO.welcomeCenter}.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'How do I get directions to Cadence Henderson?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `Get directions by clicking Get Directions on this page or searching ${CONTACT_INFO.welcomeCenter} in Google Maps. About 20 minutes from the Las Vegas Strip.`,
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'What landmarks are near Cadence Henderson NV 89011?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Cadence Henderson NV 89011 is 15 minutes from Harry Reid Airport, 20 minutes from the Las Vegas Strip, and 15 minutes from Lake Mead. Galleria at Sunset mall is 5 minutes away.',
-                      },
-                    },
-                    {
-                      '@type': 'Question',
-                      name: 'What are the Cadence Henderson office hours?',
-                      acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: `The Cadence Henderson real estate office at ${CONTACT_INFO.welcomeCenter} is open 10AM–6PM daily. Call ${CONTACT_INFO.phone} before visiting.`,
-                      },
-                    },
-                  ],
+                  mainEntity: MAPS_FAQS.map(({ q, a }) => ({
+                    '@type': 'Question',
+                    name: q,
+                    acceptedAnswer: { '@type': 'Answer', text: a },
+                  })),
                 }),
               }}
             />
             <div className="space-y-4">
-              {[
-                {
-                  q: 'Where is Cadence Henderson located?',
-                  a: `Cadence Henderson is at Bicentennial Pkwy & Paseo Verde, Henderson NV 89011. The office is at ${CONTACT_INFO.welcomeCenter}.`,
-                },
-                {
-                  q: 'How do I get directions to Cadence Henderson?',
-                  a: `Click Get Directions above or search ${CONTACT_INFO.welcomeCenter} in Google Maps. About 20 minutes from the Las Vegas Strip.`,
-                },
-                {
-                  q: 'What landmarks are near Cadence Henderson NV 89011?',
-                  a: '15 min from Harry Reid Airport, 20 min from the Strip, 15 min from Lake Mead. Galleria at Sunset mall is 5 minutes away.',
-                },
-                {
-                  q: 'What are the Cadence Henderson office hours?',
-                  a: `Open 10AM–6PM daily at ${CONTACT_INFO.welcomeCenter}. Call ${CONTACT_INFO.phone} before visiting.`,
-                },
-              ].map(({ q, a }) => (
+              {MAPS_FAQS.map(({ q, a }) => (
                 <details
                   key={q}
                   className="group border border-gray-200 rounded-lg p-5 cursor-pointer bg-white"
